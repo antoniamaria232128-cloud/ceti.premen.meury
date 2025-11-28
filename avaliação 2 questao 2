@@ -1,0 +1,72 @@
+import java.util.Scanner;
+
+public class CalculadoraMediasEscolares {
+
+    public static void main(String[] args) {
+        // 1. Inicializa o Scanner para ler a entrada do usuário
+        Scanner scanner = new Scanner(System.in);
+        
+        // As notas serão do tipo double para permitir valores decimais
+        double nota1, nota2, nota3, nota4;
+
+        System.out.println("--- Sistema de Cálculo de Médias Anuais ---");
+
+        // 2. Receber as 4 notas bimestrais
+        
+        System.out.print("Digite a nota do 1º Bimestre: ");
+        nota1 = scanner.nextDouble();
+
+        System.out.print("Digite a nota do 2º Bimestre: ");
+        nota2 = scanner.nextDouble();
+
+        System.out.print("Digite a nota do 3º Bimestre: ");
+        nota3 = scanner.nextDouble();
+
+        System.out.print("Digite a nota do 4º Bimestre: ");
+        nota4 = scanner.nextDouble();
+
+        // Fecha o Scanner após a leitura
+        scanner.close();
+
+        // 3. Calcular as Médias Bimestrais (Opcional, se precisar do valor exato de cada bimestre)
+        // Como o prompt pede as notas bimestrais, vamos usá-las diretamente, mas se o sistema
+        // exigisse a média de várias notas DENTRO de cada bimestre, faríamos:
+        // double mediaBimestre1 = (notaA + notaB) / 2;
+        // Neste caso, nota1, nota2, nota3 e nota4 JÁ SÃO as notas/médias finais de cada bimestre.
+
+        // 4. Calcular as Médias Semestrais
+        
+        // Média do 1º Semestre (Média das notas do 1º e 2º Bimestre)
+        double mediaSemestre1 = (nota1 + nota2) / 2.0;
+
+        // Média do 2º Semestre (Média das notas do 3º e 4º Bimestre)
+        double mediaSemestre2 = (nota3 + nota4) / 2.0;
+
+        // 5. Calcular a Média Final Anual
+        
+        // Média Final (Média das 4 notas bimestrais, ou Média das 2 médias semestrais)
+        double mediaFinal = (nota1 + nota2 + nota3 + nota4) / 4.0; 
+        
+        // Alternativamente, a média final é a média das médias semestrais:
+        // double mediaFinal = (mediaSemestre1 + mediaSemestre2) / 2.0;
+        
+        // 6. Apresentar os Resultados
+        
+        System.out.println("\n--- Resultados Finais do Aluno ---");
+        
+        // Apresentação das Notas Bimestrais (as entradas)
+        System.out.printf("Nota 1º Bimestre: %.2f\n", nota1);
+        System.out.printf("Nota 2º Bimestre: %.2f\n", nota2);
+        System.out.printf("Nota 3º Bimestre: %.2f\n", nota3);
+        System.out.printf("Nota 4º Bimestre: %.2f\n", nota4);
+
+        System.out.println("\n--- Médias Semestrais ---");
+        // %.2f formata para duas casas decimais
+        System.out.printf("Média 1º Semestre: %.2f\n", mediaSemestre1);
+        System.out.printf("Média 2º Semestre: %.2f\n", mediaSemestre2);
+        
+        System.out.println("\n--- Média Final ---");
+        System.out.printf("**Média Final Anual: %.2f**\n", mediaFinal);
+        System.out.println("---------------------------------");
+    }
+}
