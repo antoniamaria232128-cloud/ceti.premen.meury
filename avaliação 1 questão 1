@@ -1,0 +1,35 @@
+import java.util.Scanner;
+
+public class ConversorTemperatura {
+
+    public static void main(String[] args) {
+        // 1. Inicializa o Scanner para ler a entrada do usuário
+        Scanner scanner = new Scanner(System.in);
+
+        // 2. Solicita a temperatura em Celsius
+        System.out.print("Digite a temperatura em graus Celsius (°C): ");
+        
+        // 3. Lê o valor em Celsius (usando double para precisão)
+        double celsius = scanner.nextDouble();
+
+        // 4. Fecha o Scanner
+        scanner.close();
+
+        // 5. Realiza as conversões
+        
+        // Fórmula para Fahrenheit: F = (C * 9/5) + 32
+        // O termo (9.0 / 5) garante que a divisão seja tratada como ponto flutuante (double)
+        double fahrenheit = (celsius * (9.0 / 5)) + 32;
+
+        // Fórmula para Kelvin: K = C + 273.15
+        double kelvin = celsius + 273.15;
+
+        // 6. Exibe os resultados
+        System.out.println("\n--- Resultados da Conversão ---");
+        System.out.printf("Temperatura em Celsius:    %.2f °C\n", celsius); // %.2f formata para 2 casas decimais
+        System.out.printf("Temperatura em Fahrenheit: %.2f °F\n", fahrenheit);
+        System.out.printf("Temperatura em Kelvin:     %.2f K\n", kelvin);
+        System.out.println("------------------------------");
+    }
+}
+      
